@@ -58,7 +58,7 @@ python rul_pcm_kfold.py
 ```
 
 ### 4. Long-Range Modeling (LRM)
-Code for NAC LRD experiments.
+Code for RDA LRD experiments.
 
 ```bash
 python ETTm1_kfold.py
