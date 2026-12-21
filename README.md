@@ -74,8 +74,3 @@ Code for RDA run time experiment.
 # Example: how to run
 python runtime.py
 ```
-
-### 10. Misc
-Contains miscellaneous codes:
-* Example 1: Measuring Cell State: _cell_state.ipynb_
-* Example 2: Measuring Bayesian Optimization Sample: _BayesianOptimization.py_
