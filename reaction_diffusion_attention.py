@@ -18,8 +18,8 @@ class RDA(tf.keras.layers.Layer):
         euler_steps: int = 20,
         activation=None,
         delta_t: float = 1.0,
-        mass_mode: str = "regular",
-        use_riemann_sum: bool = True,
+        mass_mode: str = "irregular",
+        use_riemann_sum: bool = False,
         use_diffusion: bool = True,
         return_attention: bool = False,
         return_sequences: bool = False,
@@ -28,7 +28,7 @@ class RDA(tf.keras.layers.Layer):
         use_bias: bool = True,
         tau_epsilon: float = 1e-6,
         diffusion_strength: float = 1.0,
-        temporal_decay: float = 0.0,
+        temporal_decay: float = 1.0,
         step_epsilon: float = 1e-12,
         **kwargs,
     ):
@@ -145,7 +145,7 @@ class RDA(tf.keras.layers.Layer):
         if K < 1:
             raise ValueError("K must be >= 1.")
 
-        beam = max(K, 32) if beam is None else max(K, beam)
+        beam = max(K, 8) if beam is None else max(K, beam)
         beam = min(beam, Tk)
         k_num = min(K, beam)
 
